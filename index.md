@@ -1,1 +1,0 @@
-# okubala-si-kulaba
