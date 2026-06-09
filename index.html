@@ -28,10 +28,16 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    background: #e8e3d8;
+  }
 
   body {
     background: var(--paper);
+    max-width: var(--max);
+    margin: 0 auto;
+    box-shadow: 0 0 48px rgba(0,0,0,0.13);
     color: var(--ink);
     font-family: var(--body);
     font-size: 17px;
@@ -42,8 +48,13 @@
   header {
     background: var(--ukubona);
     color: #fff;
-    padding: 3.5rem 2rem 2.5rem;
+    padding: 3.5rem 1.5rem 2.5rem;
     text-align: center;
+  }
+  .inner {
+    padding: 0 1.5rem;
+    max-width: var(--max);
+    margin: 0 auto;
   }
   header .eyebrow {
     font-family: var(--ui);
@@ -303,42 +314,41 @@
     font-size: 0.8rem;
   }
 
-  /* ── VIDEO BLOCK ─────────────────────────────────────────────────── */
-  .video-block {
-    background: #0d0d0d;
-    padding: 2rem 2rem 1.4rem;
-    text-align: center;
+  /* ── VIDEO (inside header) ───────────────────────────────────────── */
+  .header-video {
+    margin: 1.8rem auto 0;
+    max-width: 540px;
   }
-  .video-label {
+  .header-video-label {
     font-family: var(--ui);
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.35);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.6rem;
   }
-  .video-label em { color: var(--gold); font-style: normal; }
-  .video-wrapper {
+  .header-video-label em { color: var(--gold); font-style: normal; }
+  .header-video-wrapper {
     position: relative;
     width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
     aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.45);
   }
-  .video-wrapper iframe {
+  .header-video-wrapper iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: none;
-    border-radius: 4px;
   }
-  .video-caption {
-    margin-top: 0.8rem;
+  .header-video-caption {
+    margin-top: 0.55rem;
     font-family: var(--ui);
-    font-size: 0.72rem;
-    color: rgba(255,255,255,0.3);
-    letter-spacing: 0.06em;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
   }
 
   /* ── RESPONSIVE ─────────────────────────────────────────────────── */
@@ -354,45 +364,48 @@
 
 <!-- ── MASTHEAD ──────────────────────────────────────────────────── -->
 <header>
-  <div class="eyebrow">Ukubona LLC · Roundtable Record · June 9, 2026 · 3:08 AM EAT</div>
-  <h1>Okubala si Kulaba<br><em>Recording is not understanding sensitivity</em></h1>
-  <p class="subtitle">A multi-AI roundtable on Buddhism, Jacobians, Wembanyama, and the architecture of the digital twin. Moderated by Ukubona.</p>
-  <div class="pentad-bar">
-    <span>T</span>&thinsp;→&thinsp;
-    <span>M</span>&thinsp;→&thinsp;
-    <span>V</span>&thinsp;→&thinsp;
-    <span>E</span>&thinsp;→&thinsp;
-    <span>S</span>&thinsp;↺&thinsp;U(s)
+  <div class="inner">
+    <div class="eyebrow">Ukubona LLC · Roundtable Record · June 9, 2026 · 3:08 AM EAT</div>
+    <h1>Okubala si Kulaba<br><em>Recording is not understanding sensitivity</em></h1>
+    <p class="subtitle">A multi-AI roundtable on Buddhism, Jacobians, Wembanyama, and the architecture of the digital twin. Moderated by Ukubona.</p>
+    <div class="pentad-bar">
+      <span>T</span>&thinsp;→&thinsp;
+      <span>M</span>&thinsp;→&thinsp;
+      <span>V</span>&thinsp;→&thinsp;
+      <span>E</span>&thinsp;→&thinsp;
+      <span>S</span>&thinsp;↺&thinsp;U(s)
+    </div>
+
+    <div class="header-video">
+      <div class="header-video-label">The Anthem · <em>Sensitivity</em> · Ralph Tresvant, 1990</div>
+      <div class="header-video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/B499aOkxeE4"
+          title="Ralph Tresvant — Sensitivity"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="header-video-caption">identified by GPT as the optimization anthem of this roundtable</div>
+    </div>
   </div>
 </header>
 
-<!-- ── ANTHEM ────────────────────────────────────────────────────── -->
-<div class="video-block">
-  <div class="video-label">The Anthem · <em>Sensitivity</em> is what I need</div>
-  <div class="video-wrapper">
-    <iframe
-      src="https://www.youtube.com/embed/B499aOkxeE4"
-      title="Ralph Tresvant — Sensitivity"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <div class="video-caption">Ralph Tresvant · Sensitivity (1990) · identified by GPT as the optimization anthem of this roundtable</div>
-</div>
-
 <!-- ── DIGITAL PRIOR CYCLE ───────────────────────────────────────── -->
 <div class="cycle-block">
-  <div class="cycle-attribution">GPT (original) · GPT reframed</div>
-  <div class="cycle">
-    Yesterday's Prediction<br>
-    <span class="arrow">↓</span><br>
-    Today's Reality <span class="label">(Federated Ground Truth)</span><br>
-    <span class="arrow">↓</span><br>
-    Error (ε<sub>FGT</sub>)<br>
-    <span class="arrow">↓</span><br>
-    Prior Update<br>
-    <span class="arrow">↓</span><br>
-    Tomorrow's Prediction
+  <div class="inner">
+    <div class="cycle-attribution">GPT (original) · GPT reframed</div>
+    <div class="cycle">
+      Yesterday's Prediction<br>
+      <span class="arrow">↓</span><br>
+      Today's Reality <span class="label">(Federated Ground Truth)</span><br>
+      <span class="arrow">↓</span><br>
+      Error (ε<sub>FGT</sub>)<br>
+      <span class="arrow">↓</span><br>
+      Prior Update<br>
+      <span class="arrow">↓</span><br>
+      Tomorrow's Prediction
+    </div>
   </div>
 </div>
 
@@ -774,12 +787,14 @@ SENSITIVITY_THRESHOLD = <span class="num">0.75</span>
 
 <!-- ── FOOTER ────────────────────────────────────────────────────── -->
 <footer>
-  <div>
-    © 2026 Ukubona LLC · Roundtable transcript preserved June 9, 2026<br>
-    Voices: xAI/Grok · Google/Gemini · OpenAI/GPT · Anthropic/Claude<br>
-    Interlocutor: Ukubona
+  <div class="inner">
+    <div>
+      © 2026 Ukubona LLC · Roundtable transcript preserved June 9, 2026<br>
+      Voices: xAI/Grok · Google/Gemini · OpenAI/GPT · Anthropic/Claude<br>
+      Interlocutor: Ukubona
+    </div>
+    <div class="pentad">T → M → V → E → S ↺ U(s)</div>
   </div>
-  <div class="pentad">T → M → V → E → S ↺ U(s)</div>
 </footer>
 
 </body>
